@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Fluid</string>
+    <string name="clock_screensaver">Fluid Clock</string>
+    <string name="home_fix_label">Fluid Home Fix</string>
+    <string name="home_fix_description">Brings Fluid back when the stock launcher takes over the Home button. It does not read screen content.</string>
+
+    <string name="settings">Settings</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="general">General</string>
+    <string name="apps">Apps</string>
+    <string name="apps_per_row">Apps per row</string>
+    <string name="apps_per_row_sub">3–6 apps per row</string>
+    <string name="background_activities">Kill background activities</string>
+    <string name="background_activities_sub">Don’t keep background activities</string>
+    <string name="hide_apps">Hide apps</string>
+    <string name="hide_apps_sub">Choose which apps appear on Home</string>
+    <string name="home_button_fix">Make default launcher</string>
+    <string name="home_button_fix_sub">Enable in Accessibility</string>
+    <string name="clock">Clock</string>
+    <string name="clock_sub">24-hour</string>
+    <string name="clock_sub_12">12-hour</string>
+    <string name="adb_access">ADB access</string>
+    <string name="adb_access_sub">Required for Background activities</string>
+    <string name="granted">Granted</string>
+    <string name="not_granted">Not granted</string>
+    <string name="hidden_apps">Hidden apps</string>
+    <string name="choose_apps_to_hide">Choose apps to hide</string>
+
+    <string name="adb_dialog_title">ADB access needed</string>
+    <string name="adb_dialog_body">Run this once from a computer with ADB connected to the TV:\n\nadb shell pm grant com.youssef.fluid android.permission.WRITE_SECURE_SETTINGS\n\nThen reopen Fluid.</string>
+    <string name="home_fix_dialog_title">Home button fix</string>
+    <string name="home_fix_dialog_body">Enable “Fluid Home Fix” in Accessibility settings. Fluid will bring itself back when the stock launcher opens.\n\nOn some boxes the stock launcher may flash briefly.</string>
+    <string name="open_settings">Open settings</string>
+    <string name="cancel">Cancel</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="apps_empty">No user apps found.</string>
+    <string name="app_info">App info</string>
+    <string name="reorder">Reorder</string>
+    <string name="hide">Hide</string>
+    <string name="unhide">Unhide</string>
+    <string name="move_left">Move left</string>
+    <string name="move_right">Move right</string>
+    <string name="close">Close</string>
+</resources>
