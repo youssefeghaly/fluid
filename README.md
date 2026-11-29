@@ -56,7 +56,7 @@ Release signing is optional. Put a `keystore.properties` in the project root and
 - Fluid is not guaranteed to become the system default launcher on every Android TV. The accessibility interceptor is the fallback.
 - The app does not use root.
 
-![Fluid Clock](docs/digital-clock-preview3.png)
+![Fluid Clock](docs/clock-screensaver-actual.png)
 
 ## Status
 

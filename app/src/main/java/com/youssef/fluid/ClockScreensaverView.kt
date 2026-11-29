@@ -6,6 +6,8 @@ import android.graphics.Color
 import android.graphics.Paint
 import android.graphics.Rect
 import android.graphics.Typeface
+import android.os.Handler
+import android.os.Looper
 import android.view.View
 import androidx.core.content.res.ResourcesCompat
 import java.text.SimpleDateFormat
@@ -30,6 +32,13 @@ class ClockScreensaverView(context: Context) : View(context) {
 
     private var time = "1:50"
     private var amPm = "AM"
+    private val handler = Handler(Looper.getMainLooper())
+    private val tick = object : Runnable {
+        override fun run() {
+            updateTime()
+            handler.postDelayed(this, 1000)
+        }
+    }
 
     init {
         setBackgroundColor(Color.BLACK)
@@ -42,6 +51,17 @@ class ClockScreensaverView(context: Context) : View(context) {
         time = SimpleDateFormat("h:mm", Locale.getDefault()).format(now)
         amPm = SimpleDateFormat("a", Locale.getDefault()).format(now).lowercase(Locale.getDefault())
         invalidate()
+    }
+
+    override fun onAttachedToWindow() {
+        super.onAttachedToWindow()
+        updateTime()
+        handler.post(tick)
+    }
+
+    override fun onDetachedFromWindow() {
+        handler.removeCallbacks(tick)
+        super.onDetachedFromWindow()
     }
 
     override fun onDraw(canvas: Canvas) {
