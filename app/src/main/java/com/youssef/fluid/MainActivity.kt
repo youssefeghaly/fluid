@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
 
     private var sidePanel: View? = null
     private var sidePanelDim: View? = null
+    private val panelOptions = mutableListOf<TextView>()
     private var reorderPackage: String? = null
     private var reorderOriginalOrder: List<String> = emptyList()
     private var reorderSavePending = false
@@ -302,10 +303,24 @@ class MainActivity : AppCompatActivity() {
             }
             return true
         }
+        if (sidePanel != null) {
+            if (event.action == android.view.KeyEvent.ACTION_DOWN) {
+                when (event.keyCode) {
+                    android.view.KeyEvent.KEYCODE_DPAD_DOWN -> {
+                        movePanelFocus(1); return true
+                    }
+                    android.view.KeyEvent.KEYCODE_DPAD_UP -> {
+                        movePanelFocus(-1); return true
+                    }
+                    android.view.KeyEvent.KEYCODE_BACK -> {
+                        dismissSidePanel(); return true
+                    }
+                }
+            }
+        }
         if (event.action == android.view.KeyEvent.ACTION_DOWN &&
             event.keyCode == android.view.KeyEvent.KEYCODE_BACK
         ) {
-            if (sidePanel != null) dismissSidePanel()
             // On the launcher home, Back must never finish Fluid and expose the stock launcher.
             return true
         }
@@ -393,6 +408,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun showAppMenu(app: AppInfo) {
         if (sidePanel != null) dismissSidePanel(restoreFocus = false)
+        panelOptions.clear()
         val dim = View(this).apply {
             setBackgroundColor(Color.argb(150, 0, 0, 0))
             isClickable = true
@@ -445,6 +461,7 @@ class MainActivity : AppCompatActivity() {
             panel.addView(item, LinearLayout.LayoutParams(
                 LinearLayout.LayoutParams.MATCH_PARENT, px(84)
             ))
+            panelOptions.add(item)
             if (first == null) first = item
         }
         option(getString(R.string.reorder)) { startReorder(app) }
@@ -482,11 +499,19 @@ class MainActivity : AppCompatActivity() {
         first?.postDelayed({ first?.requestFocus() }, 100)
     }
 
+    private fun movePanelFocus(direction: Int) {
+        if (panelOptions.isEmpty()) return
+        val current = panelOptions.indexOfFirst { it.hasFocus() }
+        val next = if (current < 0) 0 else (current + direction).coerceIn(0, panelOptions.lastIndex)
+        panelOptions[next].requestFocus()
+    }
+
     private fun dismissSidePanel(restoreFocus: Boolean = true) {
         sidePanelDim?.let { binding.root.removeView(it) }
         sidePanel?.let { binding.root.removeView(it) }
         sidePanelDim = null
         sidePanel = null
+        panelOptions.clear()
         if (restoreFocus) {
             binding.appList.post {
                 binding.appList.findViewHolderForAdapterPosition(0)?.itemView?.requestFocus()
