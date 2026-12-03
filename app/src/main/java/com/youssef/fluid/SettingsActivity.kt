@@ -83,9 +83,7 @@ class SettingsActivity : AppCompatActivity() {
         addAppsPerRowRow(column)
         addClockRow(column)
         addHomeFixRow(column)
-        addBackgroundActivitiesRow(column)
         addHideAppsRow(column)
-        addAdbRow(column)
 
         setContent(scroll)
     }
@@ -133,30 +131,6 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
-    private fun addBackgroundActivitiesRow(parent: LinearLayout) {
-        val toggle = RectSwitchView(this).apply {
-            setChecked(prefs.boostEnabled && BoostManager.isBoostActive(this@SettingsActivity), animate = false)
-        }
-        addRow(
-            parent,
-            getString(R.string.background_activities),
-            getString(R.string.background_activities_sub),
-            toggle
-        ) {
-            val enable = !toggle.isOn()
-            if (enable && !BoostManager.canWriteSecureSettings(this)) {
-                showAdbDialog()
-                return@addRow
-            }
-            if (BoostManager.setBoost(this, enable)) {
-                prefs.boostEnabled = enable
-                toggle.setChecked(enable)
-            } else {
-                showAdbDialog()
-            }
-        }
-    }
-
     private fun addHideAppsRow(parent: LinearLayout) {
         addRow(
             parent,
@@ -165,25 +139,6 @@ class SettingsActivity : AppCompatActivity() {
             null
         ) {
             showHideAppsDialog()
-        }
-    }
-
-    private fun addAdbRow(parent: LinearLayout) {
-        val ok = BoostManager.canWriteSecureSettings(this)
-        val status = TextView(this).apply {
-            text = getString(if (ok) R.string.granted else R.string.not_granted)
-            sizePx(45)
-            setTypeface(typeface, Typeface.BOLD)
-            setTextColor(getColor(if (ok) R.color.green else R.color.red))
-            gravity = Gravity.END
-        }
-        addRow(
-            parent,
-            getString(R.string.adb_access),
-            getString(R.string.adb_access_sub),
-            status
-        ) {
-            showAdbDialog()
         }
     }
 
@@ -382,24 +337,6 @@ class SettingsActivity : AppCompatActivity() {
     }
 
     // ------------------------------------------------------------------- dialogs
-
-    private fun showAdbDialog() {
-        MaterialAlertDialogBuilder(this)
-            .setTitle(R.string.adb_dialog_title)
-            .setMessage(R.string.adb_dialog_body)
-            .setPositiveButton(R.string.copy) { _, _ ->
-                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                clipboard.setPrimaryClip(
-                    ClipData.newPlainText(
-                        "ADB command",
-                        "adb shell pm grant com.youssef.fluid android.permission.WRITE_SECURE_SETTINGS"
-                    )
-                )
-                Toast.makeText(this, R.string.copied, Toast.LENGTH_SHORT).show()
-            }
-            .setNegativeButton(R.string.close, null)
-            .show()
-    }
 
     private fun showHomeFixDialog() {
         MaterialAlertDialogBuilder(this)

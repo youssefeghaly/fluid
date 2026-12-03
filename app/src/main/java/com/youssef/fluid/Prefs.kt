@@ -6,16 +6,12 @@ class Prefs(context: Context) {
     private val sp = context.applicationContext.getSharedPreferences(NAME, Context.MODE_PRIVATE)
 
     var appsPerRow: Int
-        get() = sp.getInt(KEY_COLUMNS, 5).coerceIn(3, 6)
+        get() = sp.getInt(KEY_COLUMNS, 6).coerceIn(3, 6)
         set(value) = sp.edit().putInt(KEY_COLUMNS, value.coerceIn(3, 6)).apply()
 
     var clock24: Boolean
         get() = sp.getBoolean(KEY_CLOCK_24, true)
         set(value) = sp.edit().putBoolean(KEY_CLOCK_24, value).apply()
-
-    var boostEnabled: Boolean
-        get() = sp.getBoolean(KEY_BOOST, false)
-        set(value) = sp.edit().putBoolean(KEY_BOOST, value).apply()
 
     var homeFixWanted: Boolean
         get() = sp.getBoolean(KEY_HOME_FIX, false)
@@ -41,7 +37,6 @@ class Prefs(context: Context) {
         const val KEY_CLOCK_24 = "clock_24"
         const val KEY_HIDDEN = "hidden_packages"
         const val KEY_ORDER = "app_order"
-        const val KEY_BOOST = "boost_enabled"
         const val KEY_HOME_FIX = "home_fix_wanted"
     }
 }

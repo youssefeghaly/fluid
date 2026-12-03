@@ -14,12 +14,12 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-/** Full-screen digital clock screensaver: time only, with a small AM/PM. */
+/** Full-screen digital clock: time centered independently, lowercase am/pm to its right. */
 class ClockScreensaverView(context: Context) : View(context) {
 
     private val timePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = Color.rgb(208, 208, 208)
-        textAlign = Paint.Align.CENTER
+        textAlign = Paint.Align.LEFT
         typeface = ResourcesCompat.getFont(context, R.font.manrope_bold) ?: Typeface.DEFAULT_BOLD
     }
     private val amPmPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
@@ -30,8 +30,8 @@ class ClockScreensaverView(context: Context) : View(context) {
     private val timeBounds = Rect()
     private val amPmBounds = Rect()
 
-    private var time = "1:50"
-    private var amPm = "AM"
+    private var time = "12:48"
+    private var amPm = "pm"
     private val handler = Handler(Looper.getMainLooper())
     private val tick = object : Runnable {
         override fun run() {
@@ -68,24 +68,26 @@ class ClockScreensaverView(context: Context) : View(context) {
         super.onDraw(canvas)
         val w = width.toFloat()
         val h = height.toFloat()
-        val mainSize = h * 0.445f
-        val amPmSize = mainSize * 0.30f
+        val mainSize = h * 0.445f * 0.80f
+        val amPmSize = mainSize * 0.30f * 0.80f
 
         timePaint.textSize = mainSize
-        timePaint.getTextBounds(time, 0, time.length, timeBounds)
-        val timeWidth = timePaint.measureText(time)
         amPmPaint.textSize = amPmSize
+        timePaint.getTextBounds(time, 0, time.length, timeBounds)
         amPmPaint.getTextBounds(amPm, 0, amPm.length, amPmBounds)
-        val amWidth = amPmPaint.measureText(amPm)
-        val gap = mainSize * 0.055f
-        val groupWidth = timeWidth + gap + amWidth
-        val groupLeft = (w - groupWidth) / 2f
-        val timeBottom = h / 2f + (timeBounds.bottom - timeBounds.top) / 2f
-        val timeBaseline = timeBottom - timeBounds.bottom
-        canvas.drawText(time, groupLeft + timeWidth / 2f, timeBaseline, timePaint)
 
-        val amX = groupLeft + timeWidth + gap
-        val amBaseline = timeBottom - amPmBounds.bottom
-        canvas.drawText(amPm, amX, amBaseline, amPmPaint)
+        val timeInkWidth = timeBounds.width().toFloat()
+        val timeInkHeight = timeBounds.height().toFloat()
+        // Center the actual ink of the time; am/pm is not part of the centering.
+        val timeX = (w - timeInkWidth) / 2f - timeBounds.left
+        val timeBottom = h / 2f + timeInkHeight / 2f
+        val timeBaseline = timeBottom - timeBounds.bottom
+        canvas.drawText(time, timeX, timeBaseline, timePaint)
+
+        val timeRight = timeX + timeBounds.right
+        val gap = mainSize * 0.055f
+        val amPmX = timeRight + gap
+        val amPmBaseline = timeBottom - amPmBounds.bottom
+        canvas.drawText(amPm, amPmX, amPmBaseline, amPmPaint)
     }
 }

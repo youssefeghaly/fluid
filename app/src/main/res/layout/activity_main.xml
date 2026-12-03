@@ -14,7 +14,7 @@
             android:id="@+id/topBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="top|end"
+            android:gravity="center_vertical|end"
             android:orientation="horizontal"
             android:paddingStart="80dp"
             android:paddingTop="40dp"
@@ -50,28 +50,31 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="48dp"
-                android:gravity="end"
-                android:orientation="vertical">
+                android:gravity="center_vertical|end"
+                android:orientation="horizontal">
 
                 <TextView
                     android:id="@+id/clockTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/manrope_bold"
+                    android:includeFontPadding="false"
                     android:textColor="@color/white"
                     android:textSize="72sp"
                     tools:text="21:42" />
 
                 <TextView
-                    android:id="@+id/clockDate"
+                    android:id="@+id/clockAmPm"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/manrope_bold"
-                    android:gravity="center"
+                    android:gravity="end"
+                    android:includeFontPadding="false"
                     android:maxLines="1"
-                    android:textColor="@color/muted"
-                    android:textSize="27sp"
-                    tools:text="Fri 28 Nov, 2026" />
+                    android:textColor="@color/white"
+                    android:textSize="18sp"
+                    tools:text="pm" />
+
             </LinearLayout>
         </LinearLayout>
 
@@ -99,4 +102,16 @@
                 android:visibility="gone" />
         </FrameLayout>
     </LinearLayout>
+
+    <TextView
+        android:id="@+id/homeDate"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:fontFamily="@font/manrope_bold"
+        android:includeFontPadding="false"
+        android:maxLines="1"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        tools:text="Thu 3 Dec" />
 </FrameLayout>

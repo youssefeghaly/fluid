@@ -113,7 +113,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun applyScale() {
-        binding.topBar.setPadding(px(80), px(40), px(80), px(16))
+        binding.topBar.setPadding(px(60), px(60), px(69), 0)
+        binding.topBar.gravity = android.view.Gravity.CENTER_VERTICAL or android.view.Gravity.END
         binding.wifiButton.layoutParams = binding.wifiButton.layoutParams.apply {
             width = px(72)
             height = px(72)
@@ -122,51 +123,52 @@ class MainActivity : AppCompatActivity() {
             (binding.settingsButton.layoutParams as android.widget.LinearLayout.LayoutParams).apply {
                 width = px(72)
                 height = px(72)
-                marginStart = px(24)
+                marginStart = px(25)
             }
         val clockBox = binding.clockTime.parent as android.widget.LinearLayout
         clockBox.layoutParams = (clockBox.layoutParams as android.widget.LinearLayout.LayoutParams).apply {
-            marginStart = px(48)
+            marginStart = px(25)
         }
+        clockBox.gravity = android.view.Gravity.BOTTOM or android.view.Gravity.END
         binding.clockTime.sizePx(72)
-        binding.clockDate.sizePx(30)
-        binding.clockDate.setTypeface(
+        binding.clockAmPm.sizePx(37)
+        binding.clockAmPm.setTypeface(
             ResourcesCompat.getFont(this, R.font.manrope_bold),
             Typeface.BOLD
         )
-        binding.clockDate.gravity = android.view.Gravity.CENTER
-        binding.clockDate.translationY = -px(17).toFloat()
-        binding.topBar.post {
-            val delta = px(18).toFloat()
-            binding.wifiButton.translationY = delta
-            binding.settingsButton.translationY = delta
+        binding.clockAmPm.gravity = android.view.Gravity.BOTTOM or android.view.Gravity.END
+        (binding.clockAmPm.layoutParams as android.widget.LinearLayout.LayoutParams).apply {
+            marginStart = px(8)
+            topMargin = 0
         }
+        binding.clockAmPm.layoutParams = binding.clockAmPm.layoutParams
+        binding.clockAmPm.translationY = 0f
+        binding.homeDate.sizePx(36)
+        binding.homeDate.setTypeface(
+            ResourcesCompat.getFont(this, R.font.manrope_bold),
+            Typeface.BOLD
+        )
+        binding.homeDate.gravity = android.view.Gravity.END
+        (binding.homeDate.layoutParams as android.widget.FrameLayout.LayoutParams).apply {
+            gravity = android.view.Gravity.BOTTOM or android.view.Gravity.END
+            rightMargin = px(69)
+            bottomMargin = px(60)
+        }
+        binding.homeDate.layoutParams = binding.homeDate.layoutParams
     }
 
     private fun updateClock() {
         val now = Date()
-        val timePattern = if (prefs.clock24) "HH:mm" else "h:mm a"
-        binding.clockTime.text = SimpleDateFormat(timePattern, Locale.getDefault()).format(now)
-        binding.clockDate.text = SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(now)
-        binding.clockTime.post { fitDateToClock() }
-    }
-
-    private fun fitDateToClock() {
-        val target = binding.clockTime.width
-        if (target <= 0) return
-        val params = binding.clockDate.layoutParams
-        if (params.width != target) {
-            params.width = target
-            binding.clockDate.layoutParams = params
+        if (prefs.clock24) {
+            binding.clockTime.text = SimpleDateFormat("HH:mm", Locale.getDefault()).format(now)
+            binding.clockAmPm.visibility = View.GONE
+        } else {
+            binding.clockTime.text = SimpleDateFormat("h:mm", Locale.getDefault()).format(now)
+            binding.clockAmPm.text =
+                SimpleDateFormat("a", Locale.getDefault()).format(now).lowercase(Locale.getDefault())
+            binding.clockAmPm.visibility = View.VISIBLE
         }
-        var size = 30
-        binding.clockDate.sizePx(size)
-        while (size > 10 &&
-            binding.clockDate.paint.measureText(binding.clockDate.text.toString()) > target
-        ) {
-            size--
-            binding.clockDate.sizePx(size)
-        }
+        binding.homeDate.text = SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(now)
     }
 
     private fun showSettingsMenu() {
@@ -216,11 +218,9 @@ class MainActivity : AppCompatActivity() {
         }
         binding.settingsButton.post {
             val clockBox = binding.clockTime.parent as LinearLayout
-            val dateBottom = (clockBox.top + binding.clockDate.bottom).toFloat() +
-                binding.clockDate.translationY
-            val belowDate = (dateBottom - binding.settingsButton.bottom + px(2))
-                .toInt().coerceAtLeast(px(8))
-            popup.showAsDropDown(binding.settingsButton, -px(50), belowDate)
+            val belowClock = (clockBox.bottom - binding.settingsButton.bottom + px(8))
+                .coerceAtLeast(px(8))
+            popup.showAsDropDown(binding.settingsButton, -px(50), belowClock)
             first?.post { first?.requestFocus() }
         }
     }
